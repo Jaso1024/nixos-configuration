@@ -3,34 +3,32 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/system/boot.nix
+    ../../modules/system/locale.nix
+    ../../modules/system/networking.nix
+    ../../modules/system/audio.nix
+    ../../modules/system/bluetooth.nix
+    ../../modules/system/docker.nix
+    ../../modules/system/gaming.nix
+    ../../modules/system/printing.nix
+    ../../modules/system/nix.nix
   ];
 
-  # Bootloader
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  # Hostname & networking
-  networking.hostName = "nixos";
-  networking.networkmanager.enable = true;
-
-  # Time & locale
-  time.timeZone = "America/New_York";
-  i18n.defaultLocale = "en_US.UTF-8";
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
+  # Enable all system modules
+  modules.system = {
+    boot.enable = true;
+    locale.enable = true;
+    networking.enable = true;
+    audio.enable = true;
+    bluetooth.enable = true;
+    docker.enable = true;
+    gaming.enable = true;
+    printing.enable = true;
+    nix.enable = true;
   };
 
   # Wayland + Hyprland + SDDM
   services.xserver.enable = true;
-  # Keyboard: make Caps behave as Control at the XKB level
   services.xserver.xkb.options = "caps:ctrl_modifier";
   services.displayManager.sddm = {
     enable = true;
@@ -47,61 +45,48 @@
     extraPortals = with pkgs; [ xdg-desktop-portal-hyprland ];
   };
 
-  # Printing
-  services.printing.enable = true;
-
-  # Bluetooth stack + Blueman integration
-  hardware.bluetooth.enable = true;
-  services.blueman.enable = true;
-
-  # NetworkManager applet (provides a Wi‑Fi tray UI)
-  programs.nm-applet.enable = true;
-
   # Power device info for battery monitoring
   services.upower.enable = true;
 
-  # PipeWire audio
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
+  # NetworkManager applet (provides a Wi-Fi tray UI)
+  programs.nm-applet.enable = true;
 
   # Users
   users.users.jaso1024 = {
     isNormalUser = true;
     description = "jaso1024";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" ];
     shell = pkgs.zsh;
   };
 
   # Shells
   programs.zsh.enable = true;
 
-  # System packages
+  # System packages (services and system daemons only - hybrid approach)
   environment.systemPackages = with pkgs; [
     neovim
     wget
-    kitty
-    firefox
-    hyprland
+    awscli2
+    hyprlock
+    hypridle
+    openssl
+    brightnessctl
+    wireplumber  # provides `wpctl` for volume/mic control
+    playerctl    # MPRIS media control (play/pause/next/prev)
+    claude-code  # Anthropic's CLI (from nixpkgs unstable)
   ];
+
+  # Allow non-root control of backlight using brightnessctl (udev rule)
+  services.udev.packages = [ pkgs.brightnessctl ];
 
   # Make kitty the default terminal for system processes
   environment.variables.TERMINAL = "kitty";
 
-  # Nix settings and Flakes
-  nixpkgs.config.allowUnfree = true;
-  nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
-    warn-dirty = false;
-  };
-
   # Home Manager: back up clobbered files instead of failing
   home-manager.backupFileExtension = "hm-bak";
+
+  # PAM entry for hyprlock authentication
+  security.pam.services.hyprlock = {};
 
   # Keep stateVersion at initial install release
   system.stateVersion = "24.11"; # Do not change without reading the manual
