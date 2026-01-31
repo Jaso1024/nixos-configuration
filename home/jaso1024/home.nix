@@ -32,6 +32,7 @@
     ../../modules/home/development/rust.nix
     ../../modules/home/development/python.nix
     ../../modules/home/development/ai-tools.nix
+    ../../modules/home/development/c-cpp.nix
   ];
 
   # Enable all home modules
@@ -77,6 +78,7 @@
       rust.enable = true;
       python.enable = true;
       ai-tools.enable = true;
+      c-cpp.enable = true;
     };
   };
 

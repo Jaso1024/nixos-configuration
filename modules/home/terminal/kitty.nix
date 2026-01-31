@@ -18,6 +18,8 @@
         cursor_trail = 12;
         cursor_trail_decay = "0.10 0.30";
         cursor_trail_start_threshold = 2;
+        background_opacity = "0.6";
+        background_blur = 0;
       };
     };
 

@@ -6,6 +6,14 @@
   config = lib.mkIf config.modules.system.networking.enable {
     networking.hostName = "nixos";
     networking.networkmanager.enable = true;
+    services.resolved.enable = true;
+    networking.wireless.enable = false;
+    services.resolved.fallbackDns = [
+        "1.1.1.1"
+	"8.8.8.8"
+    ];
+
+    networking.resolvconf.enable = false;
 
     # Enable tailscale
     services.tailscale.enable = true;

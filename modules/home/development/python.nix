@@ -5,6 +5,7 @@
 
   config = lib.mkIf config.modules.home.development.python.enable {
     home.packages = [
+      pkgs.python312
       pkgs.python312Packages.huggingface-hub
     ];
   };

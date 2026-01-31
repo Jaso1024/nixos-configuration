@@ -12,18 +12,18 @@
       }
 
       listener {
-        timeout = 300              # 5 minutes
+        timeout = 1800             # 30 minutes
         on-timeout = pidof hyprlock >/dev/null || hyprlock
       }
 
       listener {
-        timeout = 360              # 6 minutes
+        timeout = 1860             # 31 minutes
         on-timeout = hyprctl dispatch dpms off
         on-resume  = hyprctl dispatch dpms on
       }
 
       listener {
-        timeout = 1800             # 30 minutes
+        timeout = 3600             # 60 minutes
         on-timeout = systemctl suspend
       }
     '';

@@ -12,7 +12,7 @@
       Service = {
         Type = "oneshot";
         Environment = [
-          "OBSIDIAN_ROOT=/home/jaso1024/Documents/code/everything"
+          "OBSIDIAN_ROOT=$HOME/Documents/code/everything"
           "DELETE_MODE=trash"
         ];
         ExecStart = "${pkgs.writeShellScript "obsidian-purge-untitled" ''

@@ -29,7 +29,6 @@
 
   # Wayland + Hyprland + SDDM
   services.xserver.enable = true;
-  services.xserver.xkb.options = "caps:ctrl_modifier";
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -73,7 +72,6 @@
     brightnessctl
     wireplumber  # provides `wpctl` for volume/mic control
     playerctl    # MPRIS media control (play/pause/next/prev)
-    claude-code  # Anthropic's CLI (from nixpkgs unstable)
   ];
 
   # Allow non-root control of backlight using brightnessctl (udev rule)

@@ -123,7 +123,7 @@
         ];
 
         exec-once = [
-          "swaybg -i $HOME/nixos/bg.jpg -m fill"
+          "sleep 1 && swaybg -i $HOME/nixos/bg.jpg -m fill"
           "keepassxc --start-in-tray"
           "hypridle"
         ];
